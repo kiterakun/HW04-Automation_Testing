@@ -12,6 +12,7 @@ import {
   login,
   callApi,
   injectToken,
+  assertApiResult,
 } from '../helpers';
 
 // Prompt 1 — selector: checkout có ô tổng tiền editable và ô coupon có placeholder cố định.
@@ -97,11 +98,36 @@ test.describe('FR-09 — Mã Giảm Giá', () => {
               user_id: userId,
             });
             // Kiểu 3: network status + payload.
-            expect(res.status(), `${p.code} total=${p.total}`).toBe(p.status);
-            const body = await res.json();
-            if (p.error) expect(body.error).toContain(p.error);
+            const body = await assertApiResult(res, p);
             if (p.discount_amount !== undefined) expect(body.discount_amount).toBe(p.discount_amount);
             if (p.final_amount !== undefined) expect(body.final_amount).toBe(p.final_amount);
+          }
+          break;
+        }
+
+        case 'api_fixed_clamp': {
+          const adminToken = await login(request, ADMIN_EMAIL, ADMIN_PASS);
+          const code = `${input.code}_${Date.now()}`;
+          const created = await callApi(request, 'POST', '/api/admin/coupons', {
+            code,
+            type: input.type,
+            discount_value: input.discount_value,
+            min_order_amount: input.min_order_amount,
+            expired_at: input.expired_at,
+            max_uses_per_user: input.max_uses_per_user,
+          }, adminToken);
+          expect(created).toBeOK();
+          const couponId = (await created.json()).id as number;
+          try {
+            const res = await callApi(request, 'POST', '/api/apply-coupon', {
+              code, total_amount: input.total, user_id: 2,
+            });
+            expect(res.status()).toBe(exp.status);
+            const body = await res.json();
+            // SRS: không được trả final_amount âm.
+            expect(body.final_amount).toBeGreaterThanOrEqual(exp.min_final_amount);
+          } finally {
+            await callApi(request, 'DELETE', `/api/admin/coupons/${couponId}`, undefined, adminToken);
           }
           break;
         }

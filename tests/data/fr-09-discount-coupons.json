@@ -1,4 +1,219 @@
 {
   "fr_id": "FR-09",
-  "cases": []
+  "cases": [
+    {
+      "case_id": "tc_01",
+      "type": "positive",
+      "scenario": "ui_apply_coupon",
+      "input": { "code": "SAVE10", "total": 500000 },
+      "expect": { "status": 200, "discount_amount": 50000, "final_amount": 450000, "discount_text": "50.000 ₫", "final_text": "450.000 ₫" }
+    },
+    {
+      "case_id": "tc_02",
+      "type": "positive",
+      "scenario": "api_apply",
+      "input": { "code": "BIGBUY", "total": 600000, "coupon_id": 2, "user_mode": "user", "user_id": 2, "status": 200, "discount_amount": 50000, "final_amount": 550000 },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_03",
+      "type": "positive",
+      "scenario": "api_apply",
+      "input": { "code": "VIP100", "total": 400000, "coupon_id": 3, "usage_count": 1, "user_mode": "user", "user_id": 2, "status": 200, "discount_amount": 100000, "final_amount": 300000 },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_04",
+      "type": "negative",
+      "scenario": "api_apply",
+      "input": { "code": "INVALIDCODE", "total": 500000, "user_mode": "user", "user_id": 2, "status": 404, "error": "Mã giảm giá không tồn tại hoặc đã bị vô hiệu hóa" },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_05",
+      "type": "negative",
+      "scenario": "api_inactive_coupon",
+      "input": { "code": "SAVE10OFF", "type": "percent", "discount_value": 10, "min_order_amount": 100000, "expired_at": "2099-12-31", "max_uses_per_user": 1, "total": 500000 },
+      "expect": { "status": 404, "error": "Mã giảm giá không tồn tại hoặc đã bị vô hiệu hóa" }
+    },
+    {
+      "case_id": "tc_06",
+      "type": "negative",
+      "scenario": "api_apply",
+      "input": { "user_mode": "user", "user_id": 2, "points": [
+        { "code": "", "total": 500000, "status": 400, "error": "Vui lòng nhập mã giảm giá" },
+        { "code": "   ", "total": 500000, "status": 404, "error": "không tồn tại" }
+      ] },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_07",
+      "type": "negative",
+      "scenario": "api_apply",
+      "input": { "code": "save10", "total": 500000, "user_mode": "user", "user_id": 2, "status": 404, "error": "không tồn tại" },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_08",
+      "type": "negative",
+      "scenario": "api_apply",
+      "input": { "code": "EXPIRED", "total": 200000, "coupon_id": 4, "user_mode": "user", "user_id": 2, "status": 400, "error": "Mã giảm giá đã hết hạn" },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_09",
+      "type": "edge",
+      "scenario": "api_apply",
+      "input": { "code": "SAVE10", "total": 300000, "coupon_id": 1, "user_mode": "user", "user_id": 2, "status": 200, "discount_amount": 30000, "final_amount": 270000 },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_10",
+      "type": "edge",
+      "scenario": "api_apply",
+      "input": { "code": "SAVE10", "total": 299999, "user_mode": "user", "user_id": 2, "status": 400, "error": "chưa đủ giá trị tối thiểu" },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_11",
+      "type": "negative",
+      "scenario": "api_apply",
+      "input": { "code": "SAVE10", "total": 100000, "user_mode": "user", "user_id": 2, "status": 400, "error": "chưa đủ giá trị tối thiểu" },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_12",
+      "type": "negative",
+      "scenario": "api_apply",
+      "input": { "code": "SAVE10", "total": 500000, "user_mode": "none", "status": 401, "error": "Unauthorized" },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_13",
+      "type": "negative",
+      "scenario": "api_apply",
+      "input": { "code": "SAVE10", "total": 500000, "user_mode": "malformed", "status": 401, "error": "Unauthorized" },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_14",
+      "type": "negative",
+      "scenario": "api_apply",
+      "input": { "code": "SAVE10", "total": 500000, "coupon_id": 1, "usage_count": 1, "user_mode": "user", "user_id": 2, "status": 400, "error": "đã đạt giới hạn" },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_15",
+      "type": "negative",
+      "scenario": "api_apply",
+      "input": { "code": "VIP100", "total": 400000, "coupon_id": 3, "usage_count": 2, "user_mode": "user", "user_id": 2, "status": 400, "error": "đã đạt giới hạn" },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_16",
+      "type": "edge",
+      "scenario": "api_apply",
+      "input": { "code": "BIGBUY", "total": 500000, "coupon_id": 2, "user_mode": "user", "user_id": 2, "status": 200, "discount_amount": 50000, "final_amount": 450000 },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_17",
+      "type": "edge",
+      "scenario": "api_apply",
+      "input": { "code": "BIGBUY", "total": 499999, "user_mode": "user", "user_id": 2, "status": 400, "error": "chưa đủ giá trị tối thiểu" },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_18",
+      "type": "negative",
+      "scenario": "api_apply",
+      "input": { "code": "EXPIRED", "total": 50000, "coupon_id": 4, "user_mode": "user", "user_id": 2, "status": 400, "error": "Mã giảm giá đã hết hạn" },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_19",
+      "type": "negative",
+      "scenario": "api_apply",
+      "input": { "code": "EXPIRED", "total": 200000, "coupon_id": 4, "user_mode": "user", "user_id": 2, "status": 400, "error": "Mã giảm giá đã hết hạn" },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_20",
+      "type": "negative",
+      "scenario": "api_apply",
+      "input": { "code": "INVALIDCODE", "total": 100000, "user_mode": "user", "user_id": 2, "status": 404, "error": "không tồn tại" },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_21",
+      "type": "edge",
+      "scenario": "api_fixed_clamp",
+      "input": { "code": "FIXBIG", "type": "fixed", "discount_value": 500000, "min_order_amount": 0, "expired_at": "2099-12-31", "max_uses_per_user": 1, "total": 100000 },
+      "expect": { "status": 200, "min_final_amount": 0 }
+    },
+    {
+      "case_id": "tc_22",
+      "type": "positive",
+      "scenario": "api_apply",
+      "input": { "code": "SAVE10", "total": 500000, "coupon_id": 1, "user_mode": "fresh", "status": 200, "discount_amount": 50000, "final_amount": 450000 },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_23",
+      "type": "positive",
+      "scenario": "api_checkout_integration",
+      "input": { "code": "SAVE10", "total": 500000 },
+      "expect": { "final_amount": 450000, "total": 450000 }
+    },
+    {
+      "case_id": "tc_24",
+      "type": "negative",
+      "scenario": "api_apply",
+      "input": { "code": "SAVE10", "total": 500000, "coupon_id": 1, "usage_count": 1, "user_mode": "user", "user_id": 2, "status": 400, "error": "đã đạt giới hạn" },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_25",
+      "type": "edge",
+      "scenario": "api_apply",
+      "input": { "user_mode": "user", "user_id": 2, "points": [
+        { "code": "SAVE10", "total": 299999, "status": 400, "error": "chưa đủ giá trị tối thiểu" },
+        { "code": "SAVE10", "total": 300000, "status": 200, "discount_amount": 30000, "final_amount": 270000 },
+        { "code": "SAVE10", "total": 300001, "status": 200 }
+      ] },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_26",
+      "type": "edge",
+      "scenario": "api_apply",
+      "input": { "user_mode": "user", "user_id": 2, "points": [
+        { "code": "BIGBUY", "total": 499999, "status": 400, "error": "chưa đủ giá trị tối thiểu" },
+        { "code": "BIGBUY", "total": 500000, "status": 200, "discount_amount": 50000, "final_amount": 450000 },
+        { "code": "BIGBUY", "total": 500001, "status": 200, "discount_amount": 50000, "final_amount": 450001 }
+      ] },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_27",
+      "type": "edge",
+      "scenario": "api_apply",
+      "input": { "user_mode": "user", "user_id": 2, "points": [
+        { "code": "VIP100", "total": 400000, "coupon_id": 3, "usage_count": 0, "status": 200, "discount_amount": 100000, "final_amount": 300000 },
+        { "code": "VIP100", "total": 400000, "coupon_id": 3, "usage_count": 0, "status": 200, "discount_amount": 100000, "final_amount": 300000 },
+        { "code": "VIP100", "total": 400000, "coupon_id": 3, "usage_count": 1, "status": 400, "error": "đã đạt giới hạn" }
+      ] },
+      "expect": {}
+    },
+    {
+      "case_id": "tc_28",
+      "type": "edge",
+      "scenario": "api_apply",
+      "input": { "user_mode": "user", "user_id": 2, "points": [
+        { "code": "SAVE10", "total": 500000, "coupon_id": 1, "usage_count": 0, "status": 200, "discount_amount": 50000, "final_amount": 450000 },
+        { "code": "SAVE10", "total": 500000, "coupon_id": 1, "usage_count": 1, "status": 400, "error": "đã đạt giới hạn" }
+      ] },
+      "expect": {}
+    }
+  ]
 }

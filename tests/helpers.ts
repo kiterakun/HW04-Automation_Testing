@@ -60,6 +60,18 @@ export async function resetPassword(
   });
 }
 
+/** Kiểu assertion network dùng chung: status + thông báo lỗi/thành công. */
+export async function assertApiResult(
+  res: import('@playwright/test').APIResponse,
+  expected: { status: number; error?: string; message?: string },
+): Promise<any> {
+  expect(res.status()).toBe(expected.status);
+  const body = await res.json().catch(() => ({}));
+  if (expected.error) expect(body.error ?? body.message).toContain(expected.error);
+  if (expected.message) expect(body.message ?? body.error).toContain(expected.message);
+  return body;
+}
+
 export async function restoreUserPassword(request: APIRequestContext): Promise<void> {
   const otp = await getOtp(request, USER_EMAIL);
   const res = await resetPassword(request, USER_EMAIL, otp, USER_PASS);

@@ -9,6 +9,7 @@ import {
   login,
   callApi,
   injectToken,
+  assertApiResult,
 } from '../helpers';
 
 // Prompt 1 — selector: Admin UI dùng <li> "Danh mục", input placeholder cố định, bảng <tr>.
@@ -71,10 +72,9 @@ test.describe('FR-14 — Quản lý Danh mục', () => {
 
         case 'api_create': {
           const token = await tokenFor(request, input.token_mode ?? 'admin');
-          const res = await callApi(request, 'POST', '/api/categories', { name: input.name }, token);
-          expect(res.status(), `POST name=${JSON.stringify(input.name)}`).toBe(exp.status);
-          const body = await res.json();
-          if (exp.message) expect(body.message ?? body.error).toContain(exp.message);
+          const payload = input.omit_name ? {} : { name: input.name };
+          const res = await callApi(request, 'POST', '/api/categories', payload, token);
+          const body = await assertApiResult(res, exp);
           if (exp.created) {
             const list = await categories(request);
             expect(list.some((c) => c.id === body.id && c.name === input.name)).toBe(true);
@@ -104,9 +104,7 @@ test.describe('FR-14 — Quản lý Danh mục', () => {
           }
           const token = await tokenFor(request, input.token_mode ?? 'admin');
           const res = await callApi(request, 'DELETE', `/api/categories/${id}`, undefined, token);
-          expect(res.status(), `DELETE id=${id}`).toBe(exp.status);
-          const body = await res.json();
-          if (exp.message) expect(body.message ?? body.error).toContain(exp.message);
+          const body = await assertApiResult(res, exp);
 
           const after = await categories(request);
           if (exp.still_exists) {
