@@ -65,9 +65,12 @@ test.describe('FR-14 — Quản lý Danh mục', () => {
           // Kiểu 3: network + kiểu 1: DOM state.
           expect(response.status()).toBe(exp.status);
           await expect(page.getByRole('heading', { name: 'Quản lý Danh mục' })).toBeVisible();
-          // Kiểu 2: collection/count.
-          await expect(page.locator('table tbody tr')).toHaveCount(before + 1);
-          await expect(page.locator('table tbody')).toContainText(input.name);
+          // Kiểu 2: collection/count. Firefox chậm hơn Chromium khi React fetchData()
+          // sau POST — dùng toPass thay vì assert một lần (tránh fail giả theo browser).
+          await expect(async () => {
+            await expect(page.locator('table tbody tr')).toHaveCount(before + 1);
+            await expect(page.locator('table tbody')).toContainText(input.name);
+          }).toPass({ timeout: 5000 });
           const created = (await categories(request)).find((c) => c.name === input.name);
           if (created) await callApi(request, 'DELETE', `/api/categories/${created.id}`, undefined, token);
           break;
