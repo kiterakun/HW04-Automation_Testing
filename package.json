@@ -1,0 +1,14 @@
+{
+  "name": "hw04-automation-testing",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:fr03": "playwright test tests/fr-03-forgot-reset-password/fr-03-forgot-reset-password.spec.ts",
+    "test:fr09": "playwright test tests/fr-09-discount-coupons/fr-09-discount-coupons.spec.ts",
+    "test:fr14": "playwright test tests/fr-14-category-management/fr-14-category-management.spec.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0"
+  }
+}
