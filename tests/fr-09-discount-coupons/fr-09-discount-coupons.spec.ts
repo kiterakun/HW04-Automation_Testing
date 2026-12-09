@@ -39,17 +39,16 @@ async function setupUser(request: import('@playwright/test').APIRequestContext, 
   if (p.user_mode === 'admin') {
     return { token: await login(request, ADMIN_EMAIL, ADMIN_PASS), userId: p.user_id ?? 1 };
   }
-  if (p.user_mode === 'fresh') {
-    const email = `coupon_${Date.now()}_${Math.floor(Math.random() * 10000)}@eshop.com`;
-    const created = await callApi(request, 'POST', '/api/register', {
-      name: 'Coupon Tester', email, password: USER_PASS,
-    });
-    expect(created.status(), 'register fresh user').toBeLessThan(300);
-    const token = await login(request, email, USER_PASS);
-    const me = await (await callApi(request, 'GET', '/api/users/me', undefined, token)).json();
-    return { token, userId: me.id as number };
-  }
-  return { token: await login(request, USER_EMAIL, USER_PASS), userId: p.user_id ?? 2 };
+  // Human review: mặc định là user MỚI cho MỖI điểm (kể cả point không khai
+  // user_mode). coupon_usage vì thế không cộng dồn giữa các case / BVA point.
+  const email = `coupon_${Date.now()}_${Math.floor(Math.random() * 1000000)}@eshop.com`;
+  const created = await callApi(request, 'POST', '/api/register', {
+    name: 'Coupon Tester', email, password: USER_PASS,
+  });
+  expect(created.status(), 'register fresh user').toBeLessThan(300);
+  const token = await login(request, email, USER_PASS);
+  const me = await (await callApi(request, 'GET', '/api/users/me', undefined, token)).json();
+  return { token, userId: me.id as number };
 }
 
 test.describe('FR-09 — Mã Giảm Giá', () => {
@@ -63,7 +62,8 @@ test.describe('FR-09 — Mã Giảm Giá', () => {
           const token = await login(request, USER_EMAIL, USER_PASS);
           await injectToken(page, 'token', token);
           await page.goto(`${WEB}/checkout`);
-          await page.locator('input[type="number"]').first().fill(String(input.total));
+          // Human review: neo position-based input[type=number]; bám vào label cố định của form.
+          await page.getByText('Tổng tiền thanh toán (VND):').locator('..').locator('input').fill(String(input.total));
           await page.locator('input[placeholder="Nhập mã giảm giá..."]').fill(input.code);
           const responsePromise = page.waitForResponse(
             (r) => r.url().includes('/api/apply-coupon') && r.request().method() === 'POST',
@@ -92,11 +92,13 @@ test.describe('FR-09 — Mã Giảm Giá', () => {
                 expect(usage.status(), 'setup coupon usage').toBeLessThan(300);
               }
             }
+            // Human review: PHẢI truyền token — nếu không, user_mode 'malformed'
+            // không bao giờ được gửi tới server và tc_13 chỉ trùng với tc_12.
             const res = await callApi(request, 'POST', '/api/apply-coupon', {
               code: p.code,
               total_amount: p.total,
               user_id: userId,
-            });
+            }, token);
             // Kiểu 3: network status + payload.
             const body = await assertApiResult(res, p);
             if (p.discount_amount !== undefined) expect(body.discount_amount).toBe(p.discount_amount);
@@ -145,19 +147,23 @@ test.describe('FR-09 — Mã Giảm Giá', () => {
           }, adminToken);
           expect(created).toBeOK();
           const couponId = (await created.json()).id as number;
-          let db: DatabaseSync | undefined;
           try {
-            db = new DatabaseSync(DB_PATH);
-            db.exec(`UPDATE coupons SET is_active = 0 WHERE id = ${couponId}`);
+            const db = new DatabaseSync(DB_PATH);
+            try {
+              // Human review: prepare/tham số hoá thay vì nối chuỗi SQL.
+              db.prepare('UPDATE coupons SET is_active = 0 WHERE id = ?').run(couponId);
+            } finally {
+              db.close();
+            }
+            const res = await callApi(request, 'POST', '/api/apply-coupon', {
+              code, total_amount: input.total, user_id: 2,
+            });
+            expect(res.status()).toBe(exp.status);
+            expect((await res.json()).error).toContain(exp.error);
           } finally {
-            db?.close();
+            // Human review: dọn coupon ngay cả khi assertion fail.
+            await callApi(request, 'DELETE', `/api/admin/coupons/${couponId}`, undefined, adminToken);
           }
-          const res = await callApi(request, 'POST', '/api/apply-coupon', {
-            code, total_amount: input.total, user_id: 2,
-          });
-          expect(res.status()).toBe(exp.status);
-          expect((await res.json()).error).toContain(exp.error);
-          await callApi(request, 'DELETE', `/api/admin/coupons/${couponId}`, undefined, adminToken);
           break;
         }
 

@@ -102,9 +102,23 @@ test.describe('FR-14 — Quản lý Danh mục', () => {
             const list = await categories(request);
             id = Math.max(...list.map((c) => c.id));
           }
+          if (input.id_mode === 'product_category') {
+            // tc_15: chọn danh mục đang được sản phẩm tham chiếu, không hardcode id=1.
+            const products = await (await callApi(request, 'GET', '/api/products')).json();
+            id = products[0]?.category_id ?? 1;
+          }
           const token = await tokenFor(request, input.token_mode ?? 'admin');
           const res = await callApi(request, 'DELETE', `/api/categories/${id}`, undefined, token);
-          const body = await assertApiResult(res, exp);
+
+          // Human review: đưa assertion "sản phẩm mồ côi" (BUG-05) LÊN TRƯỚC
+          // assert status. Nếu không, status lệch (200 thay vì 400) che mất defect.
+          if (data.case_id === 'tc_15') {
+            const products = await (await callApi(request, 'GET', '/api/products')).json();
+            const dangling = products.filter((p: { category_id: number }) => p.category_id === Number(id));
+            await expect(dangling, 'không được để sản phẩm mồ côi').toHaveLength(0);
+          }
+
+          await assertApiResult(res, exp); // bỏ biến `body` không dùng
 
           const after = await categories(request);
           if (exp.still_exists) {
@@ -112,29 +126,28 @@ test.describe('FR-14 — Quản lý Danh mục', () => {
           } else if (exp.removed) {
             expect(after.some((c) => String(c.id) === String(id))).toBe(false);
           }
-          if (data.case_id === 'tc_15') {
-            // BUG-05: sản phẩm không được trỏ tới danh mục đã xóa.
-            const products = await (await callApi(request, 'GET', '/api/products')).json();
-            const dangling = products.filter((p: { category_id: number }) => p.category_id === Number(id));
-            expect(dangling, 'không được để sản phẩm mồ côi').toHaveLength(0);
-          }
           break;
         }
 
         case 'api_update': {
           const token = await tokenFor(request, input.token_mode ?? 'admin');
-          const original = (await categories(request)).find((c) => c.id === input.id)?.name ?? 'Laptop';
+          const listBefore = await categories(request);
+          // Human review: fallback khi seed id=2 đã bị xoá ở lần chạy trước (tc_18).
+          const id = listBefore.some((c) => c.id === input.id)
+            ? input.id
+            : listBefore[0]?.id ?? input.id;
+          const original = listBefore.find((c) => c.id === id)?.name ?? 'Laptop';
           try {
-            const res = await callApi(request, 'PUT', `/api/categories/${input.id}`, { name: input.name }, token);
+            const res = await callApi(request, 'PUT', `/api/categories/${id}`, { name: input.name }, token);
             expect(res.status()).toBe(exp.status);
             const body = await res.json();
             if (exp.message) expect(body.message ?? body.error).toContain(exp.message);
             if (exp.status === 200) {
               const list = await categories(request);
-              expect(list.find((c) => c.id === input.id)?.name).toBe(input.name);
+              expect(list.find((c) => c.id === id)?.name).toBe(input.name);
             }
           } finally {
-            await callApi(request, 'PUT', `/api/categories/${input.id}`, { name: original }, await tokenFor(request, 'admin'));
+            await callApi(request, 'PUT', `/api/categories/${id}`, { name: original }, await tokenFor(request, 'admin'));
           }
           break;
         }
@@ -142,10 +155,18 @@ test.describe('FR-14 — Quản lý Danh mục', () => {
         case 'api_empty_list': {
           const token = await tokenFor(request, 'admin');
           const before = await categories(request);
-          for (const c of before) await callApi(request, 'DELETE', `/api/categories/${c.id}`, undefined, token);
-          const res = await callApi(request, 'GET', '/api/categories');
-          expect(res.status()).toBe(exp.status);
-          expect(await res.json()).toEqual([]);
+          try {
+            for (const c of before) await callApi(request, 'DELETE', `/api/categories/${c.id}`, undefined, token);
+            const res = await callApi(request, 'GET', '/api/categories');
+            expect(res.status()).toBe(exp.status);
+            expect(await res.json()).toEqual([]);
+          } finally {
+            // Human review: case này xoá TOÀN BỘ seed category. Khôi phục để
+            // các case sau (và lần chạy sau) không chết vì DB rỗng.
+            for (const c of before) {
+              await callApi(request, 'POST', '/api/categories', { name: c.name }, token);
+            }
+          }
           break;
         }
 
@@ -153,8 +174,9 @@ test.describe('FR-14 — Quản lý Danh mục', () => {
           const token = await tokenFor(request, 'admin');
           const name = 'Z'.repeat(input.length);
           const res = await callApi(request, 'POST', '/api/categories', { name }, token);
-          // Case thông tin: ghi nhận hành vi, không khóa Pass/Fail theo SRS (không có max).
-          expect([200, 400, 413]).toContain(res.status());
+          // Human review: assert cũ chấp nhận gần như mọi status -> vô nghĩa.
+          // SRS không quy định max length; chỉ 5xx là defect chắc chắn.
+          expect.soft(res.status(), 'không được trả 5xx cho tên dài').toBeLessThan(500);
           const body = await res.json();
           if (body.id) await callApi(request, 'DELETE', `/api/categories/${body.id}`, undefined, token);
           break;

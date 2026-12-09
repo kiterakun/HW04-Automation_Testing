@@ -103,7 +103,7 @@
       "case_id": "tc_15",
       "type": "negative",
       "scenario": "api_delete",
-      "input": { "id": 1, "token_mode": "admin" },
+      "input": { "id_mode": "product_category", "token_mode": "admin" },
       "expect": { "status": 400 }
     },
     {
