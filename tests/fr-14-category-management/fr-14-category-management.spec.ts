@@ -39,7 +39,8 @@ async function categories(request: import('@playwright/test').APIRequestContext)
 }
 
 test.describe('FR-14 — Quản lý Danh mục', () => {
-  test.describe.configure({ mode: 'serial' });
+  // Không dùng mode:'serial': case defect expected-fail không được skip case sau.
+  // workers:1 trong config vẫn giữ thứ tự chạy.
 
   for (const data of cases) {
     test(`${data.case_id} — ${data.type} — ${data.scenario}`, async ({ page, request }) => {

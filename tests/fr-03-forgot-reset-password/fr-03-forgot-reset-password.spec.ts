@@ -38,18 +38,24 @@ async function submitResetForm(page: Page, otp: string, password: string) {
   await page.getByRole('button', { name: 'Đặt lại mật khẩu' }).click();
 }
 
-/** Đăng ký listener TRƯỚC khi click, chờ event dialog thật, rồi accept. */
+/**
+ * Đăng ký listener TRƯỚC khi click. Không await click trước khi accept dialog:
+ * alert() chặn renderer nên click() chỉ resolve SAU khi dialog được dismiss —
+ * await click trước sẽ deadlock tới hết timeout.
+ */
 async function submitAndReadDialog(page: Page, otp: string, password: string): Promise<string> {
   const dialogPromise = page.waitForEvent('dialog');
-  await submitResetForm(page, otp, password);
+  const clickPromise = submitResetForm(page, otp, password);
   const dialog = await dialogPromise;
   const message = dialog.message();
   await dialog.accept();
+  await clickPromise;
   return message;
 }
 
 test.describe('FR-03 — Quên mật khẩu & Đặt lại mật khẩu', () => {
-  test.describe.configure({ mode: 'serial' });
+  // Không dùng mode:'serial': một case expected-fail (defect thật) sẽ skip 11 case sau.
+  // workers:1 trong config vẫn giữ thứ tự chạy và isolate state giữa các case.
 
   for (const data of cases) {
     test(`${data.case_id} — ${data.type} — ${data.scenario}`, async ({ page, request }) => {
@@ -67,13 +73,14 @@ test.describe('FR-03 — Quên mật khẩu & Đặt lại mật khẩu', () => 
         }
 
         case 'request_otp_not_found': {
-          const dialogPromise = page.waitForEvent('dialog');
           await page.goto(`${WEB}/forgot-password`);
           await page.getByRole('textbox').first().fill(input.email);
-          await page.getByRole('button', { name: 'Lấy mã OTP' }).click();
+          const dialogPromise = page.waitForEvent('dialog');
+          const clickPromise = page.getByRole('button', { name: 'Lấy mã OTP' }).click();
           const dialog = await dialogPromise;
           expect(dialog.message()).toContain(exp.error);
           await dialog.accept();
+          await clickPromise;
           // Kiểu 4 (URL/state).
           await expect(page).toHaveURL(/\/forgot-password$/);
           break;
