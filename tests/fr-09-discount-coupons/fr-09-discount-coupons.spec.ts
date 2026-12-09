@@ -53,7 +53,8 @@ async function setupUser(request: import('@playwright/test').APIRequestContext, 
 
 test.describe('FR-09 — Mã Giảm Giá', () => {
   for (const data of cases) {
-    test(`${data.case_id} — ${data.type} — ${data.scenario}`, async ({ page, request }) => {
+    test(`${data.case_id} — ${data.type} — ${data.scenario}`, async ({ page, request }, testInfo) => {
+      if (data.defect) testInfo.annotations.push({ type: 'defect', description: data.defect });
       const input = data.input;
       const exp = data.expect;
 

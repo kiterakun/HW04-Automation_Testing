@@ -8,6 +8,7 @@ export interface CaseData {
   scenario: string;
   input: Record<string, any>;
   expect: Record<string, any>;
+  defect?: string;
 }
 
 export function loadCases(slug: string): CaseData[] {

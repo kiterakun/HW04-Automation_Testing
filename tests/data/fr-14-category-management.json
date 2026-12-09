@@ -5,182 +5,333 @@
       "case_id": "tc_01",
       "type": "positive",
       "scenario": "ui_create",
-      "input": { "name": "Máy tính bảng" },
-      "expect": { "status": 200 }
+      "input": {
+        "name": "Máy tính bảng"
+      },
+      "expect": {
+        "status": 200
+      }
     },
     {
       "case_id": "tc_02",
       "type": "positive",
       "scenario": "api_read",
       "input": {},
-      "expect": { "status": 200, "min_count": 3 }
+      "expect": {
+        "status": 200,
+        "min_count": 3
+      }
     },
     {
       "case_id": "tc_03",
       "type": "negative",
       "scenario": "api_create",
-      "input": { "name": "", "token_mode": "admin" },
-      "expect": { "status": 400 }
+      "input": {
+        "name": "",
+        "token_mode": "admin"
+      },
+      "expect": {
+        "status": 400
+      },
+      "defect": "BUG-010"
     },
     {
       "case_id": "tc_04",
       "type": "negative",
       "scenario": "api_create",
-      "input": { "omit_name": true, "token_mode": "admin" },
-      "expect": { "status": 400 }
+      "input": {
+        "omit_name": true,
+        "token_mode": "admin"
+      },
+      "expect": {
+        "status": 400
+      },
+      "defect": "BUG-010"
     },
     {
       "case_id": "tc_05",
       "type": "negative",
       "scenario": "api_create",
-      "input": { "name": "   ", "token_mode": "admin" },
-      "expect": { "status": 400 }
+      "input": {
+        "name": "   ",
+        "token_mode": "admin"
+      },
+      "expect": {
+        "status": 400
+      },
+      "defect": "BUG-010"
     },
     {
       "case_id": "tc_06",
       "type": "edge",
       "scenario": "api_create",
-      "input": { "name": "Điện thoại", "token_mode": "admin" },
-      "expect": { "status": 200, "created": true, "message": "Category created" }
+      "input": {
+        "name": "Điện thoại",
+        "token_mode": "admin"
+      },
+      "expect": {
+        "status": 200,
+        "created": true,
+        "message": "Category created"
+      }
     },
     {
       "case_id": "tc_07",
       "type": "positive",
       "scenario": "api_create",
-      "input": { "name": "Laptop-Gaming!@# 🎮", "token_mode": "admin" },
-      "expect": { "status": 200, "created": true, "message": "Category created" }
+      "input": {
+        "name": "Laptop-Gaming!@# 🎮",
+        "token_mode": "admin"
+      },
+      "expect": {
+        "status": 200,
+        "created": true,
+        "message": "Category created"
+      }
     },
     {
       "case_id": "tc_08",
       "type": "negative",
       "scenario": "api_create",
-      "input": { "name": 12345, "token_mode": "admin" },
-      "expect": { "status": 400 }
+      "input": {
+        "name": 12345,
+        "token_mode": "admin"
+      },
+      "expect": {
+        "status": 400
+      },
+      "defect": "BUG-011"
     },
     {
       "case_id": "tc_09",
       "type": "negative",
       "scenario": "api_create",
-      "input": { "name": "No Token Cat", "token_mode": "none" },
-      "expect": { "status": 401, "message": "Unauthorized" }
+      "input": {
+        "name": "No Token Cat",
+        "token_mode": "none"
+      },
+      "expect": {
+        "status": 401,
+        "message": "Unauthorized"
+      }
     },
     {
       "case_id": "tc_10",
       "type": "negative",
       "scenario": "api_create",
-      "input": { "name": "Bad Token Cat", "token_mode": "malformed" },
-      "expect": { "status": 403 }
+      "input": {
+        "name": "Bad Token Cat",
+        "token_mode": "malformed"
+      },
+      "expect": {
+        "status": 403
+      }
     },
     {
       "case_id": "tc_11",
       "type": "negative",
       "scenario": "api_create",
-      "input": { "name": "User Token Cat", "token_mode": "user" },
-      "expect": { "status": 403, "message": "Forbidden" }
+      "input": {
+        "name": "User Token Cat",
+        "token_mode": "user"
+      },
+      "expect": {
+        "status": 403,
+        "message": "Forbidden"
+      },
+      "defect": "BUG-012"
     },
     {
       "case_id": "tc_12",
       "type": "negative",
       "scenario": "api_delete",
-      "input": { "id_mode": "created", "setup_name": "Delete me (no token)", "token_mode": "none" },
-      "expect": { "status": 401, "still_exists": true }
+      "input": {
+        "id_mode": "created",
+        "setup_name": "Delete me (no token)",
+        "token_mode": "none"
+      },
+      "expect": {
+        "status": 401,
+        "still_exists": true
+      }
     },
     {
       "case_id": "tc_13",
       "type": "negative",
       "scenario": "api_delete",
-      "input": { "id_mode": "created", "setup_name": "Delete me (user token)", "token_mode": "user" },
-      "expect": { "status": 403, "still_exists": true }
+      "input": {
+        "id_mode": "created",
+        "setup_name": "Delete me (user token)",
+        "token_mode": "user"
+      },
+      "expect": {
+        "status": 403,
+        "still_exists": true
+      },
+      "defect": "BUG-012"
     },
     {
       "case_id": "tc_14",
       "type": "negative",
       "scenario": "api_delete",
-      "input": { "id": 9999, "token_mode": "admin" },
-      "expect": { "status": 404 }
+      "input": {
+        "id": 9999,
+        "token_mode": "admin"
+      },
+      "expect": {
+        "status": 404
+      },
+      "defect": "BUG-013"
     },
     {
       "case_id": "tc_15",
       "type": "negative",
       "scenario": "api_delete",
-      "input": { "id_mode": "product_category", "token_mode": "admin" },
-      "expect": { "status": 400 }
+      "input": {
+        "id_mode": "product_category",
+        "token_mode": "admin"
+      },
+      "expect": {
+        "status": 400
+      },
+      "defect": "BUG-014"
     },
     {
       "case_id": "tc_16",
       "type": "positive",
       "scenario": "api_update",
-      "input": { "id": 2, "name": "Laptop & Notebook", "token_mode": "admin" },
-      "expect": { "status": 200, "message": "Category updated" }
+      "input": {
+        "id": 2,
+        "name": "Laptop & Notebook",
+        "token_mode": "admin"
+      },
+      "expect": {
+        "status": 200,
+        "message": "Category updated"
+      }
     },
     {
       "case_id": "tc_17",
       "type": "negative",
       "scenario": "api_update",
-      "input": { "id": 2, "name": "Hacked", "token_mode": "user" },
-      "expect": { "status": 403, "message": "Forbidden" }
+      "input": {
+        "id": 2,
+        "name": "Hacked",
+        "token_mode": "user"
+      },
+      "expect": {
+        "status": 403,
+        "message": "Forbidden"
+      },
+      "defect": "BUG-012"
     },
     {
       "case_id": "tc_18",
       "type": "edge",
       "scenario": "api_empty_list",
       "input": {},
-      "expect": { "status": 200 }
+      "expect": {
+        "status": 200
+      }
     },
     {
       "case_id": "tc_19",
       "type": "negative",
       "scenario": "api_create",
-      "input": { "name": "", "token_mode": "admin" },
-      "expect": { "status": 400 }
+      "input": {
+        "name": "",
+        "token_mode": "admin"
+      },
+      "expect": {
+        "status": 400
+      },
+      "defect": "BUG-010"
     },
     {
       "case_id": "tc_20",
       "type": "edge",
       "scenario": "api_create",
-      "input": { "name": "X", "token_mode": "admin" },
-      "expect": { "status": 200, "created": true }
+      "input": {
+        "name": "X",
+        "token_mode": "admin"
+      },
+      "expect": {
+        "status": 200,
+        "created": true
+      }
     },
     {
       "case_id": "tc_21",
       "type": "edge",
       "scenario": "api_create",
-      "input": { "name": "XY", "token_mode": "admin" },
-      "expect": { "status": 200, "created": true }
+      "input": {
+        "name": "XY",
+        "token_mode": "admin"
+      },
+      "expect": {
+        "status": 200,
+        "created": true
+      }
     },
     {
       "case_id": "tc_22",
       "type": "negative",
       "scenario": "api_delete",
-      "input": { "id": 0, "token_mode": "admin" },
-      "expect": { "status": 404 }
+      "input": {
+        "id": 0,
+        "token_mode": "admin"
+      },
+      "expect": {
+        "status": 404
+      },
+      "defect": "BUG-013"
     },
     {
       "case_id": "tc_23",
       "type": "negative",
       "scenario": "api_delete",
-      "input": { "id": -1, "token_mode": "admin" },
-      "expect": { "status": 404 }
+      "input": {
+        "id": -1,
+        "token_mode": "admin"
+      },
+      "expect": {
+        "status": 404
+      },
+      "defect": "BUG-013"
     },
     {
       "case_id": "tc_24",
       "type": "negative",
       "scenario": "api_delete",
-      "input": { "id": 15, "token_mode": "admin" },
-      "expect": { "status": 404 }
+      "input": {
+        "id": 15,
+        "token_mode": "admin"
+      },
+      "expect": {
+        "status": 404
+      },
+      "defect": "BUG-013"
     },
     {
       "case_id": "tc_25",
       "type": "positive",
       "scenario": "api_delete",
-      "input": { "id_mode": "max", "token_mode": "admin" },
-      "expect": { "status": 200, "removed": true }
+      "input": {
+        "id_mode": "max",
+        "token_mode": "admin"
+      },
+      "expect": {
+        "status": 200,
+        "removed": true
+      }
     },
     {
       "case_id": "tc_26",
       "type": "informational",
       "scenario": "api_long_name",
-      "input": { "length": 10000 },
+      "input": {
+        "length": 10000
+      },
       "expect": {}
     }
   ]

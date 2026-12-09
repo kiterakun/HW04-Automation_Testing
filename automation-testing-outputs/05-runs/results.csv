@@ -1,0 +1,10 @@
+﻿"FR","Browser","Exit","Summary","Stamped","RunAt"
+"fr-03-forgot-reset-password","chromium","1","  7 failed |   7 passed (28.6s)","True","2026-12-09T12:33:50Z"
+"fr-03-forgot-reset-password","firefox","1","  7 failed |   7 passed (58.6s)","True","2026-12-09T12:34:51Z"
+"fr-03-forgot-reset-password","webkit","1","  7 failed |   7 passed (27.3s)","True","2026-12-09T12:35:22Z"
+"fr-09-discount-coupons","chromium","1","  12 failed |   16 passed (24.7s)","True","2026-12-09T12:35:50Z"
+"fr-09-discount-coupons","firefox","1","  12 failed |   16 passed (36.8s)","True","2026-12-09T12:36:30Z"
+"fr-09-discount-coupons","webkit","1","  12 failed |   16 passed (19.4s)","True","2026-12-09T12:36:53Z"
+"fr-14-category-management","chromium","1","  13 failed |   13 passed (20.7s)","True","2026-12-09T12:37:16Z"
+"fr-14-category-management","firefox","1","  13 failed |   13 passed (35.0s)","True","2026-12-09T12:37:55Z"
+"fr-14-category-management","webkit","1","  13 failed |   13 passed (15.6s)","True","2026-12-09T12:38:14Z"

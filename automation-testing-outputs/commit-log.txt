@@ -1,0 +1,14 @@
+# Git commit log - test-script commits
+# repo: D:\save\Learn\Test\HW04\HW04-Automation_Testing
+# criteria: chi commit doi .spec.ts / .spec.js duoc tinh
+# count: 9
+
+8cf22fc	2026-12-09T18:43:02+07:00	23120341	test(fr14): poll admin table state to remove firefox-only flake
+a284019	2026-12-09T18:37:19+07:00	23120341	test(fr09): use soft assertions so UI evidence survives API defect
+0c540a0	2026-12-09T18:37:05+07:00	23120341	test(fr): group scenarios into report steps for traceability
+7b9c5a8	2026-12-09T18:28:42+07:00	23120341	test(fr03): stabilize dialog handling and expected-fail isolation across browsers
+8b3f9a5	2026-12-09T18:17:09+07:00	23120341	fix(fr): address human review findings (selectors, assertions, data lifecycle, stamp)
+2975ed5	2026-12-09T17:05:37+07:00	23120341	refactor(fr): externalize 68 cases into JSON and share API assertions
+6f634cb	2026-12-09T17:03:49+07:00	23120341	test(fr): add assertions for FR-03/09/14 cases
+b3db9fb	2026-12-09T17:02:21+07:00	23120341	feat(test): add 3 FR spec skeletons and playwright config
+2fed453	2026-12-09T17:00:30+07:00	23120341	docs(testdesign): add fr test cases

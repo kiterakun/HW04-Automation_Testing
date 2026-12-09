@@ -43,7 +43,8 @@ test.describe('FR-14 — Quản lý Danh mục', () => {
   // workers:1 trong config vẫn giữ thứ tự chạy.
 
   for (const data of cases) {
-    test(`${data.case_id} — ${data.type} — ${data.scenario}`, async ({ page, request }) => {
+    test(`${data.case_id} — ${data.type} — ${data.scenario}`, async ({ page, request }, testInfo) => {
+      if (data.defect) testInfo.annotations.push({ type: 'defect', description: data.defect });
       const input = data.input;
       const exp = data.expect;
 
