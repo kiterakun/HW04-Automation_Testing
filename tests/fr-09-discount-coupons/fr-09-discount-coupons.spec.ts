@@ -75,9 +75,14 @@ test.describe('FR-09 — Mã Giảm Giá', () => {
           // Kiểu 3: network.
           expect(response.status()).toBe(exp.status);
           const body = await response.json();
-          expect(body.success).toBe(true);
-          if (exp.discount_amount !== undefined) expect(body.discount_amount).toBe(exp.discount_amount);
-          if (exp.final_amount !== undefined) expect(body.final_amount).toBe(exp.final_amount);
+          // expect.soft: để lỗi API (BUG-001) không che luôn bằng chứng defect trên UI.
+          expect.soft(body.success).toBe(true);
+          if (exp.discount_amount !== undefined) {
+            expect.soft(body.discount_amount).toBe(exp.discount_amount);
+          }
+          if (exp.final_amount !== undefined) {
+            expect.soft(body.final_amount).toBe(exp.final_amount);
+          }
           // Kiểu 1: DOM state.
           await expect(page.getByText('Tiết kiệm:')).toContainText(exp.discount_text);
           await expect(page.getByText('Thành tiền:')).toContainText(exp.final_text);
