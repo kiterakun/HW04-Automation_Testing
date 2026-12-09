@@ -47,6 +47,8 @@ test.describe('FR-14 — Quản lý Danh mục', () => {
       const input = data.input;
       const exp = data.expect;
 
+      // test.step để HTML report hiển thị rõ scenario của từng case.
+      await test.step(`${data.case_id} / ${data.scenario}`, async () => {
       switch (data.scenario) {
         case 'ui_create': {
           const token = await tokenFor(request, 'admin');
@@ -186,6 +188,7 @@ test.describe('FR-14 — Quản lý Danh mục', () => {
         default:
           throw new Error(`Scenario chưa được automation: ${data.scenario}`);
       }
+      });
     });
   }
 });

@@ -62,6 +62,8 @@ test.describe('FR-03 — Quên mật khẩu & Đặt lại mật khẩu', () => 
       const input = data.input;
       const exp = data.expect;
 
+      // test.step để HTML report hiển thị rõ scenario của từng case.
+      await test.step(`${data.case_id} / ${data.scenario}`, async () => {
       switch (data.scenario) {
         case 'request_otp': {
           const otp = await requestOtpViaUi(page, input.email);
@@ -209,6 +211,7 @@ test.describe('FR-03 — Quên mật khẩu & Đặt lại mật khẩu', () => 
         default:
           throw new Error(`Scenario chưa được automation: ${data.scenario}`);
       }
+      });
     });
   }
 });

@@ -57,6 +57,8 @@ test.describe('FR-09 — Mã Giảm Giá', () => {
       const input = data.input;
       const exp = data.expect;
 
+      // test.step để HTML report hiển thị rõ scenario của từng case.
+      await test.step(`${data.case_id} / ${data.scenario}`, async () => {
       switch (data.scenario) {
         case 'ui_apply_coupon': {
           const token = await login(request, USER_EMAIL, USER_PASS);
@@ -194,6 +196,7 @@ test.describe('FR-09 — Mã Giảm Giá', () => {
         default:
           throw new Error(`Scenario chưa được automation: ${data.scenario}`);
       }
+      });
     });
   }
 });
