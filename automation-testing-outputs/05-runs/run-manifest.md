@@ -55,3 +55,7 @@ Cả 9 file đều có banner `Run by: 23120341 | Run at: <ISO>` do `stamp_repor
 | FR-14 | `tc_03`, `tc_04`, `tc_05`, `tc_08`, `tc_11`, `tc_13`, `tc_14`, `tc_15`, `tc_17`, `tc_19`, `tc_22`, `tc_23`, `tc_24` |
 
 > Các case này là bằng chứng defect theo SRS — xem `06-bugs/` (Bước 6). Không "sửa expected cho pass".
+
+## Ảnh bằng chứng Bước 6
+
+Sau lần chạy matrix, các ảnh screenshot mặc định của case thuần API được chụp lại bằng request thật và hiển thị status/response. Riêng `fr03-tc_11.png` được chụp lại lần cuối từ DOM thật, hiển thị rõ ô email có `type="text"` và số lượng `input[type="email"] = 0`. Chi tiết phân loại và ánh xạ case → BUG nằm trong `06-bugs/bug-classification.md`.

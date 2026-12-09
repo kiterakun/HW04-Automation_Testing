@@ -1,0 +1,44 @@
+<!-- Nội dung sẵn để paste vào GitHub Issue. Không tự publish khi chưa có xác nhận. -->
+
+## Title
+
+`[BUG-004] FR-03/SEC-07: OTP has only 4 digits and no step indicator`
+
+## Body
+
+**Describe the bug**
+`POST /api/forgot-password` sinh OTP 4 chữ số (`server.js:72`) thay vì 6 chữ số theo SEC-07; UI không có Step Indicator "Bước 1 / 2".
+
+**Steps to reproduce**
+1. `POST /api/forgot-password {"email":"test@eshop.com"}` → đọc resetToken.
+2. Mở `/forgot-password` → tìm "Bước 1 / 2".
+
+**Expected behavior**
+OTP 6 chữ số (`/^\d{6}$/`); UI hiển thị chỉ báo bước.
+
+**Actual behavior**
+`resetToken` = "1264" (length 4); không tìm thấy text "Bước 1 / 2".
+
+**Environment**
+- Browser: chromium / firefox / webkit
+- OS: Windows 11
+- Playwright: 1.58.2
+- Commit: 82c87b8
+- Run by: 23120341 — 2026-12-09T12:33:50Z
+
+**Screenshot**
+`![BUG-004](reports/screenshots/fr03-tc_14.png)`
+
+> Khi tạo issue trên GitHub, upload file ảnh thật và thay đường dẫn trên bằng URL ảnh của issue.
+
+**Test case**
+`tc_14` trong `tests/data/fr-03-forgot-reset-password.json`
+
+**Additional context**
+Xem `automation-testing-outputs/06-bugs/bug-004-otp-4-digits-no-step-indicator.md`.
+
+## Checklist trước khi publish
+
+- [ ] Screenshot thật, chụp từ lần chạy (không tạo bằng AI).
+- [ ] Đã đính kèm file ảnh vào issue.
+- [ ] Người dùng đã xác nhận tạo issue.

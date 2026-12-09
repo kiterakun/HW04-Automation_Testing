@@ -1,8 +1,9 @@
 # Git commit log - test-script commits
 # repo: D:\save\Learn\Test\HW04\HW04-Automation_Testing
 # criteria: chi commit doi .spec.ts / .spec.js duoc tinh
-# count: 9
+# count: 10
 
+82c87b8	2026-12-09T19:41:28+07:00	23120341	test(fr): link failing cases to BUG ids via test annotations
 8cf22fc	2026-12-09T18:43:02+07:00	23120341	test(fr14): poll admin table state to remove firefox-only flake
 a284019	2026-12-09T18:37:19+07:00	23120341	test(fr09): use soft assertions so UI evidence survives API defect
 0c540a0	2026-12-09T18:37:05+07:00	23120341	test(fr): group scenarios into report steps for traceability

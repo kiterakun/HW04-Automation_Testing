@@ -1,0 +1,44 @@
+<!-- Nội dung sẵn để paste vào GitHub Issue. Không tự publish khi chưa có xác nhận. -->
+
+## Title
+
+`[BUG-009] FR-09: Fixed coupon larger than order returns negative final_amount`
+
+## Body
+
+**Describe the bug**
+Coupon fixed có giá trị lớn hơn tổng đơn trả `final_amount` âm vì server không clamp tại `server.js:403-406`.
+
+**Steps to reproduce**
+1. Admin tạo coupon fixed `FIXBIG…` với `discount_value=500000`, `min_order_amount=0`.
+2. `POST /api/apply-coupon {"code":"FIXBIG…","total_amount":100000,"user_id":2}`.
+
+**Expected behavior**
+Không trả final âm: từ chối mã hoặc giảm tối đa bằng total (`final_amount = 0`).
+
+**Actual behavior**
+HTTP 200 với `discount_amount=500000`, `final_amount=-400000`.
+
+**Environment**
+- Browser: chromium / firefox / webkit
+- OS: Windows 11
+- Playwright: 1.58.2
+- Commit: 82c87b8
+- Run by: 23120341 — 2026-12-09T12:33:50Z
+
+**Screenshot**
+`![BUG-009](reports/screenshots/fr09-tc_21.png)`
+
+> Khi tạo issue trên GitHub, upload file ảnh thật và thay đường dẫn trên bằng URL ảnh của issue.
+
+**Test case**
+`tc_21` trong `tests/data/fr-09-discount-coupons.json`
+
+**Additional context**
+Xem `automation-testing-outputs/06-bugs/bug-009-negative-final-amount.md`.
+
+## Checklist trước khi publish
+
+- [ ] Screenshot thật, chụp từ lần chạy (không tạo bằng AI).
+- [ ] Đã đính kèm file ảnh vào issue.
+- [ ] Người dùng đã xác nhận tạo issue.

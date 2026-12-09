@@ -10,3 +10,5 @@
 | 2026-12-09 17:06 | 4 | AI review 9 findings, HARD STOP | `docs(review): ai findings` (không tính) |
 | 2026-12-09 17:15 | 4 | Chủ sở hữu viết `human-review.md`, sửa 14 finding + chấp nhận 3 tech debt | — |
 | 2026-12-09 17:20 | 4 | Verify fix, sửa tc_27 (0/1/2), tạo `scripts/stamp_report.py`, README Node ≥22 | `fix(fr): address human review findings` (spec commit #7) |
+| 2026-12-09 18:29 | 5 | Xác nhận 9 lần chạy trên 3 FR × 3 browser và stamp report | `test(fr): link failing cases to BUG ids via test annotations` (Bước 6) |
+| 2026-12-09 20:48 | 6 | Phân loại 32 case failed thành 14 defect, chụp lại ảnh bằng chứng API/DOM gồm cả `fr03-tc_11.png`, tạo 14 bug report và 14 GitHub issue body | `docs(bugs): document defects and evidence screenshots` (commit thứ 11 trên toàn repo; tổng spec commits vẫn là 10) |
