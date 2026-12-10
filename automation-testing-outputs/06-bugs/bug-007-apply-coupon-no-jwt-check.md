@@ -9,7 +9,7 @@
 | Môi trường | Windows, Node v24.10.0, @playwright/test 1.58.2, commit `82c87b8` |
 | Severity | **critical** (vượt qua điều kiện C4 của SRS; lỗ hổng auth) |
 | Status | open |
-| GitHub issue | chưa tạo — chờ người dùng xác nhận |
+| GitHub issue | [#7](https://github.com/kiterakun/HW04-Automation_Testing/issues/7) |
 | Screenshot | `reports/screenshots/fr09-tc_12.png`, `fr09-tc_13.png` |
 
 ## Precondition

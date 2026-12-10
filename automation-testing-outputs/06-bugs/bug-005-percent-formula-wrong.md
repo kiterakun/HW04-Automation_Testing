@@ -9,7 +9,7 @@
 | Môi trường | Windows, Node v24.10.0, @playwright/test 1.58.2, commit `82c87b8` |
 | Severity | **blocker** (sai tiền nghiêm trọng: đơn 500.000 bị áp mã thành 5.000.000) |
 | Status | open |
-| GitHub issue | chưa tạo — chờ người dùng xác nhận |
+| GitHub issue | [#5](https://github.com/kiterakun/HW04-Automation_Testing/issues/5) |
 | Screenshot | `reports/screenshots/fr09-tc_01.png` |
 
 ## Precondition

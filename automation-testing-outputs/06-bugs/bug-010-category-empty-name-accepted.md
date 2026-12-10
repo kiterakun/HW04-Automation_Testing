@@ -9,7 +9,7 @@
 | Môi trường | Windows, Node v24.10.0, @playwright/test 1.58.2, commit `82c87b8` |
 | Severity | major (vi phạm trực tiếp FR-14 "Tên danh mục là bắt buộc, không được để trống") |
 | Status | open |
-| GitHub issue | chưa tạo — chờ người dùng xác nhận |
+| GitHub issue | [#10](https://github.com/kiterakun/HW04-Automation_Testing/issues/10) |
 | Screenshot | `reports/screenshots/fr14-tc_03.png`, `fr14-tc_04.png`, `fr14-tc_05.png`, `fr14-tc_19.png` |
 
 ## Precondition

@@ -9,7 +9,7 @@
 | Môi trường | Windows, Node v24.10.0, @playwright/test 1.58.2, commit `82c87b8` |
 | Severity | minor (mất validate định dạng phía client; vẫn có check server 404 cho email không tồn tại) |
 | Status | open |
-| GitHub issue | chưa tạo — chờ người dùng xác nhận |
+| GitHub issue | [#3](https://github.com/kiterakun/HW04-Automation_Testing/issues/3) |
 | Screenshot | `reports/screenshots/fr03-tc_11.png` |
 
 ## Precondition

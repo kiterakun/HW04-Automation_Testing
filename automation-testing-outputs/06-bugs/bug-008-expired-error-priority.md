@@ -9,7 +9,7 @@
 | Môi trường | Windows, Node v24.10.0, @playwright/test 1.58.2, commit `82c87b8` |
 | Severity | minor (sai thông báo lỗi — từ chối đúng nhưng giải thích sai nguyên nhân) |
 | Status | open |
-| GitHub issue | chưa tạo — chờ người dùng xác nhận |
+| GitHub issue | [#8](https://github.com/kiterakun/HW04-Automation_Testing/issues/8) |
 | Screenshot | `reports/screenshots/fr09-tc_18.png` |
 
 ## Precondition

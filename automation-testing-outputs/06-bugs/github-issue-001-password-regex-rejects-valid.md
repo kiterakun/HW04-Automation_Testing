@@ -1,4 +1,4 @@
-<!-- Nội dung sẵn để paste vào GitHub Issue. Không tự publish khi chưa có xác nhận. -->
+<!-- Đã publish: https://github.com/kiterakun/HW04-Automation_Testing/issues/1 bằng gh issue create. -->
 
 ## Title
 
@@ -27,7 +27,7 @@ Alert: "Mật khẩu quá yếu! Phải dài tối thiểu 8 ký tự, gồm ch�
 - Run by: 23120341 — 2026-12-09T12:33:50Z
 
 **Screenshot**
-`![BUG-001](reports/screenshots/fr03-tc_03.png)`
+![BUG-001](https://raw.githubusercontent.com/kiterakun/HW04-Automation_Testing/master/reports/screenshots/fr03-tc_03.png)
 
 > Khi tạo issue trên GitHub, upload file ảnh thật và thay đường dẫn trên bằng URL ảnh của issue.
 
@@ -39,6 +39,6 @@ HTML report đã stamp `Run by: 23120341` tại `reports/fr-03-forgot-reset-pass
 
 ## Checklist trước khi publish
 
-- [ ] Screenshot thật, chụp từ lần chạy (không tạo bằng AI).
-- [ ] Đã đính kèm file ảnh vào issue.
-- [ ] Người dùng đã xác nhận tạo issue.
+- [x] Published: https://github.com/kiterakun/HW04-Automation_Testing/issues/1
+- [x] Đã đính kèm ảnh defect thật (raw.githubusercontent.com).
+- [x] Người dùng đã xác nhận tạo issue.

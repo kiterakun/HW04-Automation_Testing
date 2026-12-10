@@ -9,7 +9,7 @@
 | Môi trường | Windows, Node v24.10.0, @playwright/test 1.58.2, commit `82c87b8` |
 | Severity | major (tiền âm — có thể tạo đơn 0đ/âm tiền nếu checkout dùng giá trị này) |
 | Status | open |
-| GitHub issue | chưa tạo — chờ người dùng xác nhận |
+| GitHub issue | [#9](https://github.com/kiterakun/HW04-Automation_Testing/issues/9) |
 | Screenshot | `reports/screenshots/fr09-tc_21.png` |
 
 ## Precondition

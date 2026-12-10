@@ -9,7 +9,7 @@
 | Môi trường | Windows, Node v24.10.0, @playwright/test 1.58.2, commit `82c87b8` |
 | Severity | major (API "nói dối" — client tưởng đã xoá thành công) |
 | Status | open |
-| GitHub issue | chưa tạo — chờ người dùng xác nhận |
+| GitHub issue | [#13](https://github.com/kiterakun/HW04-Automation_Testing/issues/13) |
 | Screenshot | `reports/screenshots/fr14-tc_14.png`, `fr14-tc_22.png`, `fr14-tc_23.png`, `fr14-tc_24.png` |
 
 ## Precondition

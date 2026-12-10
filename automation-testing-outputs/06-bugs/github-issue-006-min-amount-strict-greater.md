@@ -1,4 +1,4 @@
-<!-- Nội dung sẵn để paste vào GitHub Issue. Không tự publish khi chưa có xác nhận. -->
+<!-- Đã publish: https://github.com/kiterakun/HW04-Automation_Testing/issues/6 bằng gh issue create. -->
 
 ## Title
 
@@ -27,7 +27,7 @@ HTTP 400 "Đơn hàng chưa đủ giá trị tối thiểu …". Các điểm `m
 - Run by: 23120341 — 2026-12-09T12:33:50Z
 
 **Screenshot**
-`![BUG-006](reports/screenshots/fr09-tc_09.png)`
+![BUG-006](https://raw.githubusercontent.com/kiterakun/HW04-Automation_Testing/master/reports/screenshots/fr09-tc_09.png)
 
 > Khi tạo issue trên GitHub, upload file ảnh thật và thay đường dẫn trên bằng URL ảnh của issue.
 
@@ -39,6 +39,6 @@ Xem `automation-testing-outputs/06-bugs/bug-006-min-amount-strict-greater.md`.
 
 ## Checklist trước khi publish
 
-- [ ] Screenshot thật, chụp từ lần chạy (không tạo bằng AI).
-- [ ] Đã đính kèm file ảnh vào issue.
-- [ ] Người dùng đã xác nhận tạo issue.
+- [x] Published: https://github.com/kiterakun/HW04-Automation_Testing/issues/6
+- [x] Đã đính kèm ảnh defect thật (raw.githubusercontent.com).
+- [x] Người dùng đã xác nhận tạo issue.

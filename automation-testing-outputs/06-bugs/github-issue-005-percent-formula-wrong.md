@@ -1,4 +1,4 @@
-<!-- Nội dung sẵn để paste vào GitHub Issue. Không tự publish khi chưa có xác nhận. -->
+<!-- Đã publish: https://github.com/kiterakun/HW04-Automation_Testing/issues/5 bằng gh issue create. -->
 
 ## Title
 
@@ -26,7 +26,7 @@
 - Run by: 23120341 — 2026-12-09T12:33:50Z
 
 **Screenshot**
-`![BUG-005](reports/screenshots/fr09-tc_01.png)`
+![BUG-005](https://raw.githubusercontent.com/kiterakun/HW04-Automation_Testing/master/reports/screenshots/fr09-tc_01.png)
 
 > Khi tạo issue trên GitHub, upload file ảnh thật và thay đường dẫn trên bằng URL ảnh của issue.
 
@@ -38,6 +38,6 @@ Xem `automation-testing-outputs/06-bugs/bug-005-percent-formula-wrong.md`.
 
 ## Checklist trước khi publish
 
-- [ ] Screenshot thật, chụp từ lần chạy (không tạo bằng AI).
-- [ ] Đã đính kèm file ảnh vào issue.
-- [ ] Người dùng đã xác nhận tạo issue.
+- [x] Published: https://github.com/kiterakun/HW04-Automation_Testing/issues/5
+- [x] Đã đính kèm ảnh defect thật (raw.githubusercontent.com).
+- [x] Người dùng đã xác nhận tạo issue.

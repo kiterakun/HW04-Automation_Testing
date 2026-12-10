@@ -9,7 +9,7 @@
 | Môi trường | Windows, Node v24.10.0, @playwright/test 1.58.2, commit `82c87b8` |
 | Severity | **critical** (phá vỡ kiểm soát truy cập; user thường sửa/xoá dữ liệu quản trị) |
 | Status | open |
-| GitHub issue | chưa tạo — chờ người dùng xác nhận |
+| GitHub issue | [#12](https://github.com/kiterakun/HW04-Automation_Testing/issues/12) |
 | Screenshot | `reports/screenshots/fr14-tc_11.png`, `fr14-tc_13.png`, `fr14-tc_17.png` |
 
 ## Precondition

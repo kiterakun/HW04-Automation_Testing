@@ -9,7 +9,7 @@
 | Môi trường | Windows, Node v24.10.0, @playwright/test 1.58.2, commit `82c87b8` |
 | Severity | major (từ chối hợp lệ ngay tại ngưỡng tối thiểu — đúng điểm biên quan trọng nhất) |
 | Status | open |
-| GitHub issue | chưa tạo — chờ người dùng xác nhận |
+| GitHub issue | [#6](https://github.com/kiterakun/HW04-Automation_Testing/issues/6) |
 | Screenshot | `reports/screenshots/fr09-tc_09.png`, `fr09-tc_16.png` |
 
 ## Precondition

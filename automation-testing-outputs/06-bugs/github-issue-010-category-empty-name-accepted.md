@@ -1,4 +1,4 @@
-<!-- Nội dung sẵn để paste vào GitHub Issue. Không tự publish khi chưa có xác nhận. -->
+<!-- Đã publish: https://github.com/kiterakun/HW04-Automation_Testing/issues/10 bằng gh issue create. -->
 
 ## Title
 
@@ -28,7 +28,7 @@ HTTP 200 "Category created" cho cả ba; danh mục rỗng/thiếu/khoảng tr�
 - Run by: 23120341 — 2026-12-09T12:33:50Z
 
 **Screenshot**
-`![BUG-010](reports/screenshots/fr14-tc_03.png)`
+![BUG-010](https://raw.githubusercontent.com/kiterakun/HW04-Automation_Testing/master/reports/screenshots/fr14-tc_03.png)
 
 > Khi tạo issue trên GitHub, upload file ảnh thật và thay đường dẫn trên bằng URL ảnh của issue.
 
@@ -40,6 +40,6 @@ Xem `automation-testing-outputs/06-bugs/bug-010-category-empty-name-accepted.md`
 
 ## Checklist trước khi publish
 
-- [ ] Screenshot thật, chụp từ lần chạy (không tạo bằng AI).
-- [ ] Đã đính kèm file ảnh vào issue.
-- [ ] Người dùng đã xác nhận tạo issue.
+- [x] Published: https://github.com/kiterakun/HW04-Automation_Testing/issues/10
+- [x] Đã đính kèm ảnh defect thật (raw.githubusercontent.com).
+- [x] Người dùng đã xác nhận tạo issue.

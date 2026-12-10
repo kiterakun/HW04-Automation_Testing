@@ -1,4 +1,4 @@
-<!-- Nội dung sẵn để paste vào GitHub Issue. Không tự publish khi chưa có xác nhận. -->
+<!-- Đã publish: https://github.com/kiterakun/HW04-Automation_Testing/issues/7 bằng gh issue create. -->
 
 ## Title
 
@@ -27,7 +27,7 @@ HTTP 200 `success:true` ở cả hai trường hợp. Mã nguồn: `server.js:36
 - Run by: 23120341 — 2026-12-09T12:33:50Z
 
 **Screenshot**
-`![BUG-007](reports/screenshots/fr09-tc_12.png)`
+![BUG-007](https://raw.githubusercontent.com/kiterakun/HW04-Automation_Testing/master/reports/screenshots/fr09-tc_12.png)
 
 > Khi tạo issue trên GitHub, upload file ảnh thật và thay đường dẫn trên bằng URL ảnh của issue.
 
@@ -39,6 +39,6 @@ Xem `automation-testing-outputs/06-bugs/bug-007-apply-coupon-no-jwt-check.md`.
 
 ## Checklist trước khi publish
 
-- [ ] Screenshot thật, chụp từ lần chạy (không tạo bằng AI).
-- [ ] Đã đính kèm file ảnh vào issue.
-- [ ] Người dùng đã xác nhận tạo issue.
+- [x] Published: https://github.com/kiterakun/HW04-Automation_Testing/issues/7
+- [x] Đã đính kèm ảnh defect thật (raw.githubusercontent.com).
+- [x] Người dùng đã xác nhận tạo issue.

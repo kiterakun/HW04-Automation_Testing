@@ -9,7 +9,7 @@
 | Môi trường | Windows, Node v24.10.0, @playwright/test 1.58.2, commit `82c87b8` |
 | Severity | major (OTP 4 số: độ entropy thấp, dễ dò; thiếu step indicator vi phạm FR-03/FR-22) |
 | Status | open |
-| GitHub issue | chưa tạo — chờ người dùng xác nhận |
+| GitHub issue | [#4](https://github.com/kiterakun/HW04-Automation_Testing/issues/4) |
 | Screenshot | `reports/screenshots/fr03-tc_14.png` |
 
 ## Precondition
