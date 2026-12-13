@@ -29,7 +29,7 @@ HTTP 200 với `discount_amount=500000`, `final_amount=-400000`.
 **Screenshot**
 ![BUG-009](https://raw.githubusercontent.com/kiterakun/HW04-Automation_Testing/master/reports/screenshots/fr09-tc_21.png)
 
-> Khi tạo issue trên GitHub, upload file ảnh thật và thay đường dẫn trên bằng URL ảnh của issue.
+> Ảnh defect thật chụp từ request/DOM trong lần chạy Playwright; host tại raw.githubusercontent.com — không phải ảnh do AI tạo.
 
 **Test case**
 `tc_21` trong `tests/data/fr-09-discount-coupons.json`

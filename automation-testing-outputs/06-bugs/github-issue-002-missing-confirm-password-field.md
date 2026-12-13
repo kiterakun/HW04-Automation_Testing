@@ -28,7 +28,7 @@ Có nhãn "Xác nhận mật khẩu mới" và 2 ô `input[type=password]`; gử
 **Screenshot**
 ![BUG-002](https://raw.githubusercontent.com/kiterakun/HW04-Automation_Testing/master/reports/screenshots/fr03-tc_10.png)
 
-> Khi tạo issue trên GitHub, upload file ảnh thật và thay đường dẫn trên bằng URL ảnh của issue.
+> Ảnh defect thật chụp từ request/DOM trong lần chạy Playwright; host tại raw.githubusercontent.com — không phải ảnh do AI tạo.
 
 **Test case**
 `tc_10` trong `tests/data/fr-03-forgot-reset-password.json`

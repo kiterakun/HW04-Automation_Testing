@@ -1,10 +1,10 @@
 ﻿"FR","Browser","Exit","Summary","Stamped","RunAt"
-"fr-03-forgot-reset-password","chromium","1","  7 failed |   7 passed (28.6s)","True","2026-12-09T12:33:50Z"
-"fr-03-forgot-reset-password","firefox","1","  7 failed |   7 passed (58.6s)","True","2026-12-09T12:34:51Z"
-"fr-03-forgot-reset-password","webkit","1","  7 failed |   7 passed (27.3s)","True","2026-12-09T12:35:22Z"
-"fr-09-discount-coupons","chromium","1","  12 failed |   16 passed (24.7s)","True","2026-12-09T12:35:50Z"
-"fr-09-discount-coupons","firefox","1","  12 failed |   16 passed (36.8s)","True","2026-12-09T12:36:30Z"
-"fr-09-discount-coupons","webkit","1","  12 failed |   16 passed (19.4s)","True","2026-12-09T12:36:53Z"
-"fr-14-category-management","chromium","1","  13 failed |   13 passed (20.7s)","True","2026-12-09T12:37:16Z"
-"fr-14-category-management","firefox","1","  13 failed |   13 passed (35.0s)","True","2026-12-09T12:37:55Z"
-"fr-14-category-management","webkit","1","  13 failed |   13 passed (15.6s)","True","2026-12-09T12:38:14Z"
+"fr-03-forgot-reset-password","chromium","1","  7 failed |   7 passed (25.4s)","True","2026-12-13T12:53:26Z"
+"fr-03-forgot-reset-password","firefox","1","  7 failed |   7 passed (1.0m)","True","2026-12-13T12:54:31Z"
+"fr-03-forgot-reset-password","webkit","1","  7 failed |   7 passed (30.5s)","True","2026-12-13T12:55:06Z"
+"fr-09-discount-coupons","chromium","1","  12 failed |   16 passed (17.5s)","True","2026-12-13T12:55:27Z"
+"fr-09-discount-coupons","firefox","1","  12 failed |   16 passed (41.5s)","True","2026-12-13T12:56:12Z"
+"fr-09-discount-coupons","webkit","1","  12 failed |   16 passed (22.3s)","True","2026-12-13T12:56:38Z"
+"fr-14-category-management","chromium","1","  13 failed |   13 passed (14.1s)","True","2026-12-13T12:56:56Z"
+"fr-14-category-management","firefox","1","  13 failed |   13 passed (39.4s)","True","2026-12-13T12:57:39Z"
+"fr-14-category-management","webkit","1","  13 failed |   13 passed (17.0s)","True","2026-12-13T12:58:00Z"

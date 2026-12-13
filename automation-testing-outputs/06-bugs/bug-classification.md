@@ -60,4 +60,4 @@ Assertion matrix dùng id cố định 15. Ảnh bổ sung `fr14-tc_24.png` hi�
 
 ## GitHub issue
 
-Đã tạo sẵn body cho BUG-001…BUG-014 trong thư mục này (`github-issue-*.md`). Chưa publish vì cần người dùng xác nhận và cần upload ảnh thật vào GitHub.
+Đã publish 14 GitHub issue (#1–#14) bằng GitHub CLI, kèm ảnh defect thật và ảnh chụp trang Issues trong `submit/evidence/github-issues/`.

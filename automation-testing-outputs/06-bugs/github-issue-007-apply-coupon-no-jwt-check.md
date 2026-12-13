@@ -29,7 +29,7 @@ HTTP 200 `success:true` ở cả hai trường hợp. Mã nguồn: `server.js:36
 **Screenshot**
 ![BUG-007](https://raw.githubusercontent.com/kiterakun/HW04-Automation_Testing/master/reports/screenshots/fr09-tc_12.png)
 
-> Khi tạo issue trên GitHub, upload file ảnh thật và thay đường dẫn trên bằng URL ảnh của issue.
+> Ảnh defect thật chụp từ request/DOM trong lần chạy Playwright; host tại raw.githubusercontent.com — không phải ảnh do AI tạo.
 
 **Test case**
 `tc_12`, `tc_13` trong `tests/data/fr-09-discount-coupons.json`

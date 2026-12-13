@@ -29,7 +29,7 @@ HTTP 400 "Đơn hàng chưa đủ giá trị tối thiểu …". Các điểm `m
 **Screenshot**
 ![BUG-006](https://raw.githubusercontent.com/kiterakun/HW04-Automation_Testing/master/reports/screenshots/fr09-tc_09.png)
 
-> Khi tạo issue trên GitHub, upload file ảnh thật và thay đường dẫn trên bằng URL ảnh của issue.
+> Ảnh defect thật chụp từ request/DOM trong lần chạy Playwright; host tại raw.githubusercontent.com — không phải ảnh do AI tạo.
 
 **Test case**
 `tc_09`, `tc_16`, `tc_25`, `tc_26` trong `tests/data/fr-09-discount-coupons.json`
